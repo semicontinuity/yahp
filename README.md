@@ -109,6 +109,20 @@ rules:
 
 Headers are applied in order. Note that auth-related headers (`x-api-key`, `authorization`, `anthropic-version`, `anthropic-beta`, `content-type`) may be rewritten during cross-protocol translation.
 
+## Testing
+
+The test suite is offline and uses only the standard library:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+It covers the `Strategy` contract for every registered protocol, translation
+between every protocol pair, streaming wire shapes, routing/config behaviour,
+and end-to-end proxy requests against a fake upstream. See
+[`tests/README.md`](tests/README.md) for the layout and for the steps to add a
+new protocol safely.
+
 ## Log Files
 
 All requests and responses are logged under `logs-path`:
